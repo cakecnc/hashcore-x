@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type NavigationKey = "home" | "tools" | "workspace" | "runner" | "history" | "guide";
+type NavigationKey = "home" | "start" | "tools" | "workspace" | "runner" | "history" | "guide";
 
 const navigation: { key: NavigationKey; href: string; label: string }[] = [
   { key: "home", href: "/", label: "홈" },
+  { key: "start", href: "/start", label: "복구 시작" },
   { key: "tools", href: "/tools", label: "도구" },
   { key: "workspace", href: "/workspace", label: "워크스페이스" },
   { key: "runner", href: "/runner", label: "GPU 실행" },
@@ -44,8 +45,8 @@ export function AppShell({ active, children, fullWidth = false }: AppShellProps)
             </Link>
           ))}
         </nav>
-        <Link className="header-cta" href="/workspace">
-          도구 시작하기
+        <Link className="header-cta" href="/start">
+          복구 안내 시작
         </Link>
       </header>
       <main

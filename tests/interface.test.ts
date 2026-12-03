@@ -18,6 +18,19 @@ test("workspace exposes keyboard-accessible native controls", async () => {
   assert.doesNotMatch(source, /dangerouslySetInnerHTML|execCommand|shell|child_process/);
 });
 
+test("personal account access is distinct from website ownership", async () => {
+  const [navigation, guide] = await Promise.all([
+    readFile(new URL("../components/RecoveryNavigator.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/guide/page.tsx", import.meta.url), "utf8"),
+  ]);
+  assert.match(navigation, /id: "account"/);
+  assert.match(navigation, /id: "website"/);
+  assert.match(navigation, /웹사이트 소유권은 필요하지 않습니다/);
+  assert.match(navigation, /비밀번호 관리자/);
+  assert.match(guide, /id="account-access"/);
+  assert.match(guide, /id="website-diagnostics"/);
+});
+
 test("local runner keeps the execution boundary on loopback", async () => {
   const [server, client] = await Promise.all([
     readFile(new URL("../local-runner/server.ts", import.meta.url), "utf8"),

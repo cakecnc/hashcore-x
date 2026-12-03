@@ -12,11 +12,11 @@ export default function Home() {
     <AppShell active="home">
       <section className="hero">
         <div className="hero-copy">
-          <span className="eyebrow"><i aria-hidden="true" /> BROWSER-ONLY SECURITY UTILS</span>
-          <h1>텍스트 Utility를<br /><em>명령어 없이.</em></h1>
+          <span className="eyebrow"><i aria-hidden="true" /> LOCAL RECOVERY · FORMAT FIRST</span>
+          <h1>암호 복구,<br /><em>가능한 것부터 쉽게.</em></h1>
           <p>
-            Hashcat 작업 전후의 텍스트 목록을 안전하게 정리하고 분석하세요.
-            브라우저 Utility는 설치와 서버 전송 없이 현재 탭에서만 처리합니다.
+            압축파일·문서·해시·사이트 접근 문제를 구분하고 지원 상태부터 확인하세요.
+            현재 암호 해시 검증은 Mac의 로컬 Runner에서, 텍스트 Utility는 브라우저 안에서 수행합니다.
           </p>
           <form className="hero-search" action="/tools" method="get">
             <label htmlFor="home-tool-search">Utility 검색</label>
@@ -27,8 +27,8 @@ export default function Home() {
             </div>
           </form>
           <div className="hero-actions">
-            <Link className="button button-primary" href="/workspace">도구 시작하기 <span aria-hidden="true">→</span></Link>
-            <Link className="button button-ghost" href="/guide">사용 가이드 보기</Link>
+            <Link className="button button-primary" href="/start">파일·암호 확인 시작 <span aria-hidden="true">→</span></Link>
+            <Link className="button button-ghost" href="/workspace">텍스트 도구 열기</Link>
           </div>
         </div>
         <div className="hero-terminal" aria-label="브라우저 처리 흐름 예시">
@@ -47,6 +47,15 @@ export default function Home() {
       </section>
 
       <SafetyNotice />
+
+      <section className="recovery-entry" aria-labelledby="recovery-entry-title">
+        <div>
+          <span className="eyebrow">RECOVERY PATHFINDER</span>
+          <h2 id="recovery-entry-title">압축파일, 문서, 해시, 웹사이트 중 무엇을 확인하시나요?</h2>
+          <p>현재 가능한 작업과 추가 개발이 필요한 기능을 먼저 구분해 드립니다. 로컬 복구와 웹사이트 계정 복구는 서로 다른 절차입니다.</p>
+        </div>
+        <Link className="button button-primary" href="/start">대상 선택하기 →</Link>
+      </section>
 
       <section className="access-section" aria-labelledby="access-heading">
         <div className="section-heading-row">

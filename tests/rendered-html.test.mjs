@@ -22,7 +22,7 @@ test("server-renders the finished Korean home page", async () => {
   const html = await response.text();
   assert.match(html, /<html[^>]*lang="ko"/i);
   assert.match(html, /<title>HASHCORE X<\/title>/i);
-  assert.match(html, /텍스트 Utility를/);
+  assert.match(html, /암호 복구/);
   assert.match(html, /서버 전송 없음/);
   assert.match(html, /추천 Utility/);
   assert.match(html, /https:\/\/www\.paypal\.com\/ncp\/payment\/W7KAJ837HWYFA/);
@@ -32,6 +32,7 @@ test("server-renders the finished Korean home page", async () => {
 
 test("server-renders all required routes", async () => {
   const routes = [
+    ["/start", "무엇을 확인하거나 복구하시나요?"],
     ["/tools", "필요한 도구를 찾으세요"],
     ["/workspace", "워크스페이스"],
     ["/history", "최근 작업 기록"],
